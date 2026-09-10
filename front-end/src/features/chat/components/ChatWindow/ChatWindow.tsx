@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
-import { startChatConnection, getChatConnection } from '../../../../core/signalr/chat';
+import { startChatConnection, stopChatConnection, getChatConnection } from '../../../../core/signalr/chat';
 import { API_URL } from '../../../../config';
 import { notifyMessagesRead } from '../../../../shared/hooks/messagesRead';
 import './ChatWindow.scss';
@@ -25,6 +26,7 @@ export function ChatWindow({ otherUserId, otherUserName, onMessageSent }: ChatWi
   const [loadError, setLoadError] = useState(false);
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   const myId = JSON.parse(localStorage.getItem('user') || '{}').id;
@@ -80,12 +82,20 @@ export function ChatWindow({ otherUserId, otherUserName, onMessageSent }: ChatWi
     if (!content || sending) return;
 
     setSending(true);
+    setSendError(false);
     try {
-      const conn = await startChatConnection();
-      await conn.invoke('SendMessage', otherUserId, content);
+      try {
+        const conn = await startChatConnection();
+        await conn.invoke('SendMessage', otherUserId, content);
+      } catch {
+        await stopChatConnection();
+        const conn = await startChatConnection();
+        await conn.invoke('SendMessage', otherUserId, content);
+      }
       setText('');
       onMessageSent?.();
     } catch {
+      setSendError(true);
     } finally {
       setSending(false);
     }
@@ -93,7 +103,15 @@ export function ChatWindow({ otherUserId, otherUserName, onMessageSent }: ChatWi
 
   return (
     <div className="chat-window">
-      <div className="chat-header">{otherUserName ?? 'Conversation'}</div>
+      <div className="chat-header">
+        {otherUserName ? (
+          <Link to={`/user/${otherUserId}`} className="chat-header-link">
+            {otherUserName}
+          </Link>
+        ) : (
+          'Conversation'
+        )}
+      </div>
 
       <div className="chat-messages">
         {loadError ? (
@@ -113,13 +131,22 @@ export function ChatWindow({ otherUserId, otherUserName, onMessageSent }: ChatWi
             >
               <span className="chat-text">{m.content}</span>
               <span className="chat-time">
-                {new Date(m.sentAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                {new Date(m.sentAt).toLocaleString([], {
+                  day: '2-digit',
+                  month: '2-digit',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}
               </span>
             </div>
           ))
         )}
         <div ref={bottomRef} />
       </div>
+
+      {sendError && (
+        <div className="chat-send-error">Message not sent. Check your connection and try again.</div>
+      )}
 
       <form className="chat-input" onSubmit={send}>
         <input

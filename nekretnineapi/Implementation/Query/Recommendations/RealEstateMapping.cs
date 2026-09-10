@@ -31,6 +31,7 @@ namespace Implementation.Query.Recommendations
                 NumberOfRooms = x.NumberOfRooms,
                 CanEdit = x.Owner == actor.Id || actor.UserRole == UserRoles.Admin,
                 CanDelete = x.Owner == actor.Id || actor.UserRole == UserRoles.Admin,
+                IsActive = x.IsActive == 1,
                 IsWishlisted = x.Wishlists.Any(w => w.UserId == actor.Id),
                 Status = x.Status
             };

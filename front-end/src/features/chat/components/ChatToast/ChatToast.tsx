@@ -47,7 +47,9 @@ export function ChatToast() {
       try {
         const res = await axios.get(`${API_URL}/api/Profile/${senderId}`);
         const b = res.data?.userBasic;
-        const name = b ? `${b.firstName} ${b.lastName}` : 'Korisnik';
+        const name = b
+          ? `${b.firstName} ${b.lastName}`
+          : res.data?.userCompany?.name ?? 'Korisnik';
         nameCache.current[senderId] = name;
         return name;
       } catch {

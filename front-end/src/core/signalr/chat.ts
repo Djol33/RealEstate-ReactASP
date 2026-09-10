@@ -42,7 +42,10 @@ export function getChatConnection(): signalR.HubConnection {
 
   connection.onreconnecting(() => setStatus('reconnecting'));
   connection.onreconnected(() => setStatus('connected'));
-  connection.onclose(() => setStatus('disconnected'));
+  connection.onclose(() => {
+    startPromise = null;
+    setStatus('disconnected');
+  });
 
   return connection;
 }
@@ -52,6 +55,10 @@ export function startChatConnection(): Promise<signalR.HubConnection> {
 
   if (conn.state === signalR.HubConnectionState.Connected) {
     return Promise.resolve(conn);
+  }
+
+  if (conn.state === signalR.HubConnectionState.Disconnected) {
+    startPromise = null;
   }
 
   if (!startPromise) {

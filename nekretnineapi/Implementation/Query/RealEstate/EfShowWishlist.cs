@@ -60,6 +60,7 @@ namespace Implementation.Query.RealEstate
                     NumberOfRooms = x.NumberOfRooms,
                     CanEdit = x.Owner == actor.Id || actor.UserRole == UserRoles.Admin,
                     CanDelete = x.Owner == actor.Id || actor.UserRole == UserRoles.Admin,
+                    IsActive = x.IsActive == 1,
                     IsWishlisted = true
                 })
                 .ToList();

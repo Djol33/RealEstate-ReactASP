@@ -57,10 +57,22 @@ namespace Implementation.Query.Chat
                 .Select(b => new { b.FkId, b.FirstName, b.LastName })
                 .ToList();
 
+            var companyNames = db.Companies
+                .Where(c => otherIds.Contains(c.FkId))
+                .Select(c => new { c.FkId, c.Name })
+                .ToList();
+
             foreach (var s in summaries)
             {
                 var n = names.FirstOrDefault(x => x.FkId == s.OtherUserId);
-                s.OtherUserName = n != null ? $"{n.FirstName} {n.LastName}" : "Korisnik";
+                if (n != null)
+                {
+                    s.OtherUserName = $"{n.FirstName} {n.LastName}";
+                    continue;
+                }
+
+                var c = companyNames.FirstOrDefault(x => x.FkId == s.OtherUserId);
+                s.OtherUserName = c != null ? c.Name : "Korisnik";
             }
 
             return summaries;

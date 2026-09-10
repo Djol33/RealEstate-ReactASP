@@ -29,8 +29,9 @@ namespace Implementation.Query.RealEstate
             var query = db.Realestates
                 .Where(x => x.Owner == userId && (x.IsActive == 1 || actor.UserRole == UserRoles.Admin));
 
-            var totalCount = query.Count();
-            var totalPages = totalCount == 0 ? 1 : (int)Math.Ceiling(totalCount / (double)PageSize);
+            var listedCount = query.Count();
+            var totalCount = query.Count(x => x.IsActive == 1);
+            var totalPages = listedCount == 0 ? 1 : (int)Math.Ceiling(listedCount / (double)PageSize);
 
             var data = query
                 .OrderByDescending(x => x.Id)

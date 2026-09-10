@@ -13,6 +13,15 @@
     color: #fff;
     font-weight: 600;
     font-size: 1.05rem;
+
+    .chat-header-link {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
   }
 
   .chat-messages {
@@ -77,6 +86,14 @@
         border-bottom-left-radius: 4px;
       }
     }
+  }
+
+  .chat-send-error {
+    padding: 8px 12px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 0.85rem;
+    text-align: center;
   }
 
   .chat-input {

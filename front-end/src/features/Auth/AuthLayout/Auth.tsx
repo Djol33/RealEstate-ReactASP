@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { useAuth } from '../../../AuthStore';
-import './Auth.css';
 import { useLocation, useNavigate, Outlet } from 'react-router-dom';
 
 const PUBLIC_AUTH_PATHS = ['/auth/reset-password', '/auth/forgot-password'];
