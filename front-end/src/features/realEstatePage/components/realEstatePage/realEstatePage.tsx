@@ -64,7 +64,7 @@ export function RealEstatePage({params} ) {
   return <div id="realestatepost">
       <SEO
         title={realEstate.title}
-        description={`${realEstate.title} in ${realEstate.cityName} — ${realEstate.area} m², ${realEstate.numberOfRooms} rooms, € ${realEstate.price}.`}
+        description={`${realEstate.title} in ${realEstate.cityName} - ${realEstate.area} m², ${realEstate.numberOfRooms} rooms, € ${realEstate.price}.`}
         image={realEstate.images?.[0]?.location ? `${API_URL}/${realEstate.images[0].location}` : undefined}
       />
 

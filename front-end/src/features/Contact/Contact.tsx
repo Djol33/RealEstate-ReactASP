@@ -68,7 +68,7 @@ export function Contact() {
           <SEO title="Contact us" noIndex />
           <div className="auth-header">
             <h2>Message sent</h2>
-            <p>Thank you — we'll get back to you as soon as possible.</p>
+            <p>Thank you - we'll get back to you as soon as possible.</p>
           </div>
           <div className="contact-back-home">
             <Link to="/" className="btn-primary">Back to home</Link>

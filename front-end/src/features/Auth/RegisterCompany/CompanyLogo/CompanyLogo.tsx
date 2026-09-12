@@ -46,7 +46,7 @@ export function CompanyLogo({ onLogoSelected, serverError }: CompanyLogoProps) {
   return (
     <div className="company-logo-step">
       <h2>Company logo</h2>
-      <p className="logo-hint">Optional — add your company logo (JPEG, PNG or WebP, up to {MAX_MB} MB).</p>
+      <p className="logo-hint">Optional - add your company logo (JPEG, PNG or WebP, up to {MAX_MB} MB).</p>
 
       {preview ? (
         <div className="logo-preview">

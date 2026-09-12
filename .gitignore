@@ -11,3 +11,10 @@ front-end/.env.local
 
 # Serilog output
 logs/
+
+# Diplomski - alat za generisanje priloga sa izvornim kodom i njegov izlaz (nije deo aplikacije)
+generisi_prilog.py
+__pycache__/
+*.pyc
+Poglavlje_3_Kodovi.docx
+Prilog_A_Izvorni_kod.docx

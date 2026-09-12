@@ -55,7 +55,7 @@ namespace Implementation.Command.Admin
                     $"<p>Your message:</p><blockquote>{System.Net.WebUtility.HtmlEncode(message.Content)}</blockquote>" +
                     $"<p>Our reply:</p><p>{System.Net.WebUtility.HtmlEncode(reply)}</p>";
 
-                email.Send(message.Email, "Reply to your message — Nekretnine", body);
+                email.Send(message.Email, "Reply to your message - Nekretnine", body);
             }
             else
             {
